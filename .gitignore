@@ -1,0 +1,20 @@
+# Arquivos compilados Java
+*.class
+
+# Pastas geradas pelo NetBeans
+/build/
+/dist/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+
+# Configurações privadas do NetBeans
+/nbproject/private/
+
+# Logs e temporários
+*.log
+*.tmp
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
