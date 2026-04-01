@@ -30,3 +30,6 @@ O sistema LabControl tem como objetivo auxiliar no gerenciamento de equipamentos
 - Consulta de equipamentos
 - Busca de equipamentos por nome
 - Navegação entre telas do sistema
+
+## Observações
+Projeto desenvolvido como atividade do Projeto Integrador.
