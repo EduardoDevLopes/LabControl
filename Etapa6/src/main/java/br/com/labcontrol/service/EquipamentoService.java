@@ -76,4 +76,50 @@ public class EquipamentoService {
     private boolean isVazio(String valor) {
         return valor == null || valor.trim().isEmpty();
     }
+
+        public NivelEstoque calcularNivelEstoque(int quantidade) {
+        if (quantidade < 0) {
+            throw new ValidacaoException("A quantidade não pode ser negativa.");
+        }
+        if (quantidade == 0) {
+            return NivelEstoque.ESGOTADO;
+        }
+        if (quantidade <= 2) {
+            return NivelEstoque.CRITICO;
+        }
+        if (quantidade <= 5) {
+            return NivelEstoque.BAIXO;
+        }
+        return NivelEstoque.NORMAL;
+    }
+
+    /**
+     * Calcula a quantidade restante após a baixa (retirada) de um número
+     * de unidades de um equipamento, validando que não é possível
+     * retirar mais unidades do que as disponíveis em estoque.
+     *
+     * Assim como calcularNivelEstoque, é um cálculo puro (sem acesso a
+     * DAO), extraído especificamente para ser coberto por testes
+     * unitários JUnit nesta etapa.
+     */
+    public int calcularQuantidadeAposBaixa(int quantidadeAtual, int quantidadeRetirada) {
+        if (quantidadeRetirada <= 0) {
+            throw new ValidacaoException("A quantidade a retirar deve ser maior que zero.");
+        }
+        if (quantidadeRetirada > quantidadeAtual) {
+            throw new ValidacaoException("Quantidade insuficiente em estoque para essa retirada.");
+        }
+        return quantidadeAtual - quantidadeRetirada;
+    }
+
+    /**
+     * Níveis de estoque possíveis para um equipamento, usados por
+     * calcularNivelEstoque(int).
+     */
+    public enum NivelEstoque {
+        ESGOTADO,
+        CRITICO,
+        BAIXO,
+        NORMAL
+    }
 }
